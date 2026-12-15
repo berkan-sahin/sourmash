@@ -23,6 +23,8 @@ parallel = ["dep:rayon"]
 maturin = []
 branchwater = ["dep:rocksdb", "parallel"]
 rkyv = ["dep:rkyv"]
+# The AIEHash case study's hooks (src/fmh_study.rs); needs fmh_study_select linked in.
+aiehash-study = []
 default = []
 
 [dependencies]

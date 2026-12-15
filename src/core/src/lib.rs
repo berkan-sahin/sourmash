@@ -38,6 +38,9 @@ pub mod cmd;
 pub mod ani_utils;
 pub mod collection;
 pub mod encodings;
+#[cfg(feature = "aiehash-study")]
+/// cbindgen:ignore
+pub mod fmh_study;
 /// cbindgen:ignore
 pub mod index;
 pub mod manifest;

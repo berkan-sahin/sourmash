@@ -760,6 +760,29 @@ impl Signature {
     }
 
     pub fn add_sequence(&mut self, seq: &[u8], force: bool) -> Result<(), Error> {
+        #[cfg(feature = "aiehash-study")]
+        if crate::fmh_study::active() {
+            for sketch in self.signatures.iter_mut() {
+                let r = match sketch {
+                    Sketch::MinHash(mh) => {
+                        let m = mh.max_hash();
+                        crate::fmh_study::add_sequence(mh, m, seq, force)
+                    }
+                    Sketch::LargeMinHash(mh) => {
+                        let m = mh.max_hash();
+                        crate::fmh_study::add_sequence(mh, m, seq, force)
+                    }
+                    _ => None,
+                };
+                if let Some(r) = r {
+                    r?;
+                    continue;
+                }
+                sketch.add_sequence(seq, force)?;
+            }
+            return Ok(());
+        }
+
         cfg_if! {
         if #[cfg(feature = "parallel")] {
             self.signatures
