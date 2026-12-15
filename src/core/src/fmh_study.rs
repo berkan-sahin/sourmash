@@ -3,8 +3,10 @@
 //! `SOURMASH_FMH` picks how a scaled DNA MinHash gets its hashes from `add_sequence`:
 //!
 //! - unset: stock (`SeqToHashes`);
-//! - `fast`: the AIEHash study's CPU selection (`fmh_study_select`, a C ABI over
-//!   `sourmash-study/fmh_fast.h`, linked by the build);
+//! - `fast`: the AIEHash study's selection (`fmh_study_select`, a C ABI the build links in:
+//!   AIEHash's `tools/sm/fmh_study_c.cpp` over `tools/sm/fmh_fast.h`). Which CPU arm runs,
+//!   and whether whole grains go to the NPU, is chosen inside that library
+//!   (`FMH_CPU_ARM`, `FMH_NPU_ELF`), not here;
 //! - `write:<path>`: stock, and every call's kept hashes appended to `<path>`;
 //! - `read:<path>`: the hashes replayed from `<path>` (the "free" arm); a call with no
 //!   recorded hashes panics rather than computing them.
