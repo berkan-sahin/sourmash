@@ -35,6 +35,9 @@ pub mod prelude;
 /// cbindgen:ignore
 pub mod cmd;
 
+#[cfg(feature = "aiehash")]
+/// cbindgen:ignore
+mod accel;
 pub mod ani_utils;
 pub mod collection;
 pub mod encodings;

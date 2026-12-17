@@ -38,25 +38,7 @@ pub trait SigsTrait {
     fn add_hash(&mut self, hash: HashIntoType);
 
     fn add_sequence(&mut self, seq: &[u8], force: bool) -> Result<(), Error> {
-        let ready_hashes = SeqToHashes::new(
-            seq,
-            self.ksize(),
-            force,
-            false,
-            self.hash_function(),
-            self.seed(),
-        )?;
-
-        for hash_value in ready_hashes {
-            match hash_value {
-                Ok(0) => continue,
-                Ok(x) => self.add_hash(x),
-                Err(err) => return Err(err),
-            }
-        }
-
-        // Should be always ok
-        Ok(())
+        add_sequence_with_seqtohashes(self, seq, force)
     }
 
     fn add_protein(&mut self, seq: &[u8]) -> Result<(), Error> {
@@ -80,6 +62,33 @@ pub trait SigsTrait {
         // Should be always ok
         Ok(())
     }
+}
+
+/// The portable [`SigsTrait::add_sequence`], for any sketch and hash function.
+pub(crate) fn add_sequence_with_seqtohashes<T: SigsTrait + ?Sized>(
+    sig: &mut T,
+    seq: &[u8],
+    force: bool,
+) -> Result<(), Error> {
+    let ready_hashes = SeqToHashes::new(
+        seq,
+        sig.ksize(),
+        force,
+        false,
+        sig.hash_function(),
+        sig.seed(),
+    )?;
+
+    for hash_value in ready_hashes {
+        match hash_value {
+            Ok(0) => continue,
+            Ok(x) => sig.add_hash(x),
+            Err(err) => return Err(err),
+        }
+    }
+
+    // Should be always ok
+    Ok(())
 }
 
 impl SigsTrait for Sketch {

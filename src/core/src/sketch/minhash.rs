@@ -887,6 +887,12 @@ impl KmerMinHash {
 }
 
 impl SigsTrait for KmerMinHash {
+    #[cfg(feature = "aiehash")]
+    fn add_sequence(&mut self, seq: &[u8], force: bool) -> Result<(), Error> {
+        let max_hash = self.max_hash;
+        crate::accel::add_sequence(self, max_hash, seq, force)
+    }
+
     fn size(&self) -> usize {
         self.mins.len()
     }
@@ -1644,6 +1650,12 @@ impl KmerMinHashBTree {
 }
 
 impl SigsTrait for KmerMinHashBTree {
+    #[cfg(feature = "aiehash")]
+    fn add_sequence(&mut self, seq: &[u8], force: bool) -> Result<(), Error> {
+        let max_hash = self.max_hash;
+        crate::accel::add_sequence(self, max_hash, seq, force)
+    }
+
     fn size(&self) -> usize {
         self.mins.len()
     }
