@@ -15,6 +15,9 @@ Python, the Rust API, and [branchwater](https://github.com/berkan-sahin/sourmash
 `manysketch`, which gains the most because it sketches many files at once. The k-mer length may be
 1 to 64; the NPU takes 21, 31 and 51, and the CPU the rest.
 
+On 48 bacterial genomes at the default settings, `sourmash sketch dna` takes 2.9 s with `cpu` and
+2.5 s with `shared`, against 5.9 s without (Ryzen AI 9 HX 370); `manysketch` gains 3 to 4.5 times.
+
 `num` sketches, protein and skip-mer sketches, and sequences checked for invalid bases
 (`force=False`) use sourmash's own code, as before.
 
