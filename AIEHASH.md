@@ -23,7 +23,7 @@ On 48 bacterial genomes at the default settings, `sourmash sketch dna` takes 2.9
 
 ## Build
 
-1. Install libaiehash, a build after 0.5.0 (its `docs/BUILD.md`), and for the NPU the XRT runtime
+1. Install libaiehash 0.6 (a v0.6.0 release tarball, or its `docs/BUILD.md`), and for the NPU the XRT runtime
    and driver. Without an NPU the CPU paths still work.
 2. Build the wheel against it:
 

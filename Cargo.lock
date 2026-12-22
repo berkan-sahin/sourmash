@@ -19,16 +19,16 @@ dependencies = [
 
 [[package]]
 name = "aiehash"
-version = "0.5.0"
-source = "git+ssh://git@github.com/BilkentCompGen/aiehash.git?rev=7412d7615559273a9b98e74683b094cff1b4fb74#7412d7615559273a9b98e74683b094cff1b4fb74"
+version = "0.6.0"
+source = "git+ssh://git@github.com/BilkentCompGen/aiehash.git?tag=v0.6.0#9a4ae55b97f832aab604a19c24027b7bdb08fddc"
 dependencies = [
  "aiehash-sys",
 ]
 
 [[package]]
 name = "aiehash-sys"
-version = "0.5.0"
-source = "git+ssh://git@github.com/BilkentCompGen/aiehash.git?rev=7412d7615559273a9b98e74683b094cff1b4fb74#7412d7615559273a9b98e74683b094cff1b4fb74"
+version = "0.6.0"
+source = "git+ssh://git@github.com/BilkentCompGen/aiehash.git?tag=v0.6.0#9a4ae55b97f832aab604a19c24027b7bdb08fddc"
 dependencies = [
  "pkg-config",
 ]

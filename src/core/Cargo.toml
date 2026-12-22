@@ -29,7 +29,7 @@ aiehash = ["dep:aiehash"]
 default = []
 
 [dependencies]
-aiehash = { git = "ssh://git@github.com/BilkentCompGen/aiehash.git", rev = "7412d7615559273a9b98e74683b094cff1b4fb74", optional = true }
+aiehash = { git = "ssh://git@github.com/BilkentCompGen/aiehash.git", tag = "v0.6.0", optional = true }
 az = "1.0.0"
 byteorder = "1.4.3"
 camino = { version = "1.2.2", features = ["serde1"] }
